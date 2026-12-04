@@ -309,7 +309,7 @@ jobs:
 
       - name: Set up conda
         if: ${{ matrix.conda_forge }}
-        uses: conda-incubator/setup-miniconda@8ee1f361103df19b6f8c8655fd3967a8ecb162d5
+        uses: conda-incubator/setup-miniconda@be893c923ea9cf1cf7cd510fbdde27c7e18cbdcb
         with:
           miniforge-version: latest
           miniforge-variant: Miniforge3
@@ -388,7 +388,7 @@ jobs:
 
       - name: Upload coverage to Codecov
         if: ${{ matrix.coverage && needs.retrieve-selected-tests.outputs.filter == '' }}
-        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: coverage.xml
